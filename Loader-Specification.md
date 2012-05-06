@@ -31,6 +31,8 @@ And "./abc" as loader resolve to the file: (in this order)
 * `abc.js`
 * `abc`
 
+`package.json` can contain a field `loader` which overwrites the used file in a package. Elsewise `index` is used and resolved like a file (above "./index")
+
 vendor is a module system specific name, in example `webpack` for webpack.
 
 ## loader module
