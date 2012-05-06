@@ -7,7 +7,7 @@ require("file.js"); // no loader used
 require("loaderA!file.js"); // "loaderA" is used
 require("loader3!loader2!first-loader!file.js"); 
      // file.js is process by first-loader, loader2 and loader3 in this order
-require("file.jade"); // some configured ext automatically use loaders
+require("file.jade"); // some configured extensions automatically use loaders
 require("!file.jade"); // this can be overwritten by a leading "!"
 require("./myloader!loaderA/folder/abc!file.js"); // files and folders possible
 ```
@@ -30,6 +30,8 @@ And "./abc" as loader resolve to the file: (in this order)
 * `abc.loader.js`
 * `abc.js`
 * `abc`
+
+vendor is a module system specific name, in example `webpack` for webpack.
 
 ## loader module
 
