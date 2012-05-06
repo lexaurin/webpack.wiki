@@ -48,7 +48,7 @@ The loader function will be called by the module system with one or more argumen
 <tr>
 <td><code>this.async</code> function()</td>
 <td>required</td>
-<td>call it if you offer a asynchron behavior in your loader. It returns a function if the module system supports this. Call the function with (err, arg1, arg2, ...) if you are done.</td>
+<td>call it if you offer a asynchron behavior in your loader. It returns a function if the module system supports this. Call the function with (err, arg1, arg2, ...) if you are done. Fallback to synchron behavior if it returns <code>null</code>, <code>false</code> or <code>undefined</code>.</td>
 </tr>
 
 <tr>
