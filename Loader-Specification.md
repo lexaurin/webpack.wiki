@@ -14,4 +14,107 @@ require("./myloader!loaderA/folder/abc!file.js"); // files and folders possible
 
 ## resolve
 
-loader "xyz" resolve to the package "xyz-vendor-web-loader", "xyz-vendor-loader", "xyz-web-loader", "xyz-loader", "xyz". And "./abc" resolve to the file "abc", "abc.vendor-web-loader.js", "abc.vendor-loader.js", "abc.web-loader.js", "abc.loader.js".
+loader "xyz" resolve to the package: (in this order)
+
+* `xyz-vendor-web-loader`
+* `xyz-vendor-loader`
+* `xyz-web-loader`
+* `xyz-loader`
+* `xyz`
+
+And "./abc" as loader resolve to the file: (in this order) 
+
+* `abc.vendor-web-loader.js`
+* `abc.vendor-loader.js`
+* `abc.web-loader.js`
+* `abc.loader.js`
+* `abc.js`
+* `abc`
+
+## loader module
+
+A loader module MUST export a function (called loader function).
+
+The loader function will be called by the module system with one or more arguments. The module system provides a this context to the loader function with additional data.
+
+<table>
+
+<tr>
+<td><code>this.request</code> string</td>
+<td>required</td>
+<td>the resolved request which results in querying the loader</td>
+</tr>
+
+<tr>
+<td><code>this.async</code> function()</td>
+<td>required</td>
+<td>call it if you offer a asynchron behavior in your loader. It returns a function if the module system supports this. Call the function with (err, arg1, arg2, ...) if you are done.</td>
+</tr>
+
+<tr>
+<td><code>this.callback</code> function()</td>
+<td>required</td>
+<td>use this function to return multiple return values from your loader. Call it with (err, arg1, arg2, ...).</td>
+</tr>
+
+<tr>
+<td><code>this.options</code> object</td>
+<td>required</td>
+<td>options of the module system. A loader may claim a member of options for own options.</td>
+</tr>
+
+<tr>
+<td><code>this.web</code> boolean</td>
+<td>optional</td>
+<td><code>true</code>, if target is a browser</td>
+</tr>
+
+<tr>
+<td><code>this.filenames</code> string[]</td>
+<td>optional</td>
+<td>the files providing the content of the arguments to the loader</td>
+</tr>
+
+<tr>
+<td><code>this.debug</code> boolean</td>
+<td>optional</td>
+<td><code>true</code>, if loader should emit debug info</td>
+</tr>
+
+<tr>
+<td><code>this.minimize</code> boolean</td>
+<td>optional</td>
+<td><code>true</code>, if loader should minimize its output (except javascript)</td>
+</tr>
+
+<tr>
+<td><code>this.resolve</code> function(context, path, callback)</td>
+<td>optional</td>
+<td>resolves a path in a context and callback is called with (err, absoluteFilename)</td>
+</tr>
+
+<tr>
+<td><code>this.values</code></td>
+<td>optional</td>
+<td>A loader may write an array into this member which contains the result of execution of its returning javascript code.</td>
+</tr>
+
+<tr>
+<td><code>this.inputValues</code> array</td>
+<td>optional</td>
+<td>if set it contains the <code>this.values</code> of the last loader. Item X should equal to <code>this.exec(argX)</code>, but a loader can use it for performance reasons.</td>
+</tr>
+
+<tr>
+<td><code>this.exec</code> function(code, filenameOfCode)</td>
+<td>optional</td>
+<td>Executes javascript code like a module and returns the exports.</td>
+</tr>
+
+<tr>
+<td>more</td>
+<td>optional</td>
+<td>A module system may provide more members</td>
+</tr>
+
+</table>
