@@ -1,5 +1,3 @@
-Ideas?
-
-[[Ideas]]
+[[Ideas]]?
 
 [[Loader Specification]]
