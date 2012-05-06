@@ -2,4 +2,4 @@ Ideas?
 
 [[Ideas]]
 
-[[Loader Specificatiom]]
+[[Loader Specification]]
