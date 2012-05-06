@@ -112,6 +112,12 @@ The loader function will be called by the module system with one or more argumen
 </tr>
 
 <tr>
+<td><code>this.emitFile</code> function(filename, content)</td>
+<td>optional</td>
+<td>Emits a file to the output. <code>content</code> may be a Buffer or a string, which is emitted as utf-8.</td>
+</tr>
+
+<tr>
 <td>more</td>
 <td>optional</td>
 <td>A module system may provide more members</td>
