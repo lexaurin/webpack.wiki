@@ -116,6 +116,12 @@ The loader function will be called by the module system with one or more argumen
 </tr>
 
 <tr>
+<td><code>this.buffers</code> Buffer[]</td>
+<td>optional</td>
+<td>The arguments of the loader as <code>Buffer</code>s. This is useful if the file is not a text file.</td>
+</tr>
+
+<tr>
 <td><code>this.emitFile</code> function(filename, content)</td>
 <td>optional</td>
 <td>Emits a file to the output. <code>content</code> may be a Buffer or a string, which is emitted as utf-8.</td>
