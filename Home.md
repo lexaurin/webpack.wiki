@@ -1,6 +1,6 @@
 # Home
 
-# Contents
+## Contents
 
 [[Ideas]]
 
