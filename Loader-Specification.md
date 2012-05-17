@@ -68,6 +68,12 @@ The loader function will be called by the module system with one or more argumen
 </tr>
 
 <tr>
+<td><code>this.context</code> string</td>
+<td>optional</td>
+<td>The path from which this request comes from. Can be used for more resolving.</td>
+</tr>
+
+<tr>
 <td><code>this.web</code> boolean</td>
 <td>optional</td>
 <td><code>true</code>, if target is a browser</td>
