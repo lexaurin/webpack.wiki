@@ -6,6 +6,8 @@
 
 [[Loader Specification]]
 
+[[Loaders]]
+
 ## Projects using webpack
 
 * [webpack example](http://sokra.github.com/modules-webpack-example)
