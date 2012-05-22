@@ -18,3 +18,4 @@
 ## Not included, but cool too
 
 * [`i18n`](https://github.com/sokra/webpack-i18n-loader): Multi language support, code splitting included
+* [`url`](https://github.com/sokra/webpack-url-loader): The url loader works like the file loader, but can return a Data Url if the file is smaller than a limit.
