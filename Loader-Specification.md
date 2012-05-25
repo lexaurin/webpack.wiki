@@ -134,6 +134,24 @@ The loader function will be called by the module system with one or more argumen
 </tr>
 
 <tr>
+<td><code>this.cacheable</code> function()</td>
+<td>optional</td>
+<td>Flag the output of the loader as cacheable. Loader must call this.dependency() if it has more dependencies that its arguments.</td>
+</tr>
+
+<tr>
+<td><code>this.dependency</code> function(filename)</td>
+<td>optional</td>
+<td>Add a dependency. If the loader is cacheable the cached version will not longer be used if the dependency has changed (timestamp). Additionally it's required for watch mode.</td>
+</tr>
+
+<tr>
+<td><code>this.clearDependencies</code> function()</td>
+<td>optional</td>
+<td>Removes all dependencies from the loader, including arguments.</td>
+</tr>
+
+<tr>
 <td>more</td>
 <td>optional</td>
 <td>A module system may provide more members</td>
