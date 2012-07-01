@@ -134,9 +134,9 @@ The loader function will be called by the module system with one or more argumen
 </tr>
 
 <tr>
-<td><code>this.cacheable</code> function()</td>
+<td><code>this.cacheable</code> function(flag = true)</td>
 <td>optional</td>
-<td>Flag the output of the loader as cacheable. Loader must call this.dependency() if it has more dependencies that its arguments.</td>
+<td>Flag the output of the loader as cacheable (or not cachable). Loader must call this.dependency() if it has more dependencies that its arguments.</td>
 </tr>
 
 <tr>
