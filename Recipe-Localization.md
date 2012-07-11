@@ -7,7 +7,7 @@
 +-~ lib
   +-- app.js
   +-- stuff.js
---~ nls
++-~ nls
   +-- app.json
   +-- de.app.json
   +-- stuff.json
