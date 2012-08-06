@@ -14,7 +14,7 @@
 
 ## Projects using webpack
 
-* [webpack example](http://sokra.github.com/modules-webpack-example)
+* [webpack example](http://webpack.github.com/example-app)
 
 * [jmpress.js docs](https://github.com/shama/jmpress.js)
 
