@@ -1,3 +1,2 @@
 # Ideas
 
-Compile to WebWorker
