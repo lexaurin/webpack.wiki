@@ -19,3 +19,4 @@
 
 * [`i18n`](https://github.com/sokra/webpack-i18n-loader): Multi language support, code splitting included
 * [`url`](https://github.com/sokra/webpack-url-loader): The url loader works like the file loader, but can return a Data Url if the file is smaller than a limit.
+* [`worker`](https://github.com/sokra/webpack-worker-loader): The worker loader creates a WebWorker for the provided file. The bundling of dependencies of the Worker is transparent.
