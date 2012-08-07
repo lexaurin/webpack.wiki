@@ -12,6 +12,8 @@
 
 [[Recipes]]
 
+[[Function]]
+
 ## Projects using webpack
 
 * [webpack example](http://webpack.github.com/example-app)
