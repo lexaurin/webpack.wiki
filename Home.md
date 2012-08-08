@@ -14,6 +14,10 @@
 
 [[Function]]
 
+## Related Stuff
+
+[webpack middleware](/webpack/webpack-dev-middleware)
+
 ## Projects using webpack
 
 * [webpack example](http://webpack.github.com/example-app)
