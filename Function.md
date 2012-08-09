@@ -112,7 +112,7 @@ resolve(context, identifier)
 ```
 resolveItem(context, identifier)
 
-| split context and identifier at '/' oder '\'
+| split context and identifier at '/' or '\\'
 === while identifier[0] in options alias
   | remove identifier[0]
   | unshift splitted alias
