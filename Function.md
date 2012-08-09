@@ -22,7 +22,9 @@ main(entry module)
 | fill default options
 === if options.watch
   | create cache if not provided
-  | register build() on file change
+  === on file change, on "invalid" event
+    | emit "bundle-invalid" event
+    |> build()
 |> build()
 ```
 
@@ -37,9 +39,12 @@ build(entry module)
   |> write-chunk-content()
   | [if options.minimize] minimize file
   | add file to emitted files
-| create output directory if not existing
-| write out emitted files
+| emit "start-writing" event
+=== if not options.noWrite
+  | create output directory if not existing
+  | write out emitted files
 | create stats object
+| emit "bundle" event and call callback
 ```
 
 ```
