@@ -93,3 +93,59 @@ add-module(module)
 + js content
 | return module.id;
 ```
+
+## resolve
+
+```
+resolve(context, identifier)
+
+| split identifier at "!"
++ loaders, resource
+|> resolveItem(context, resource)
+| [if identifier not contains "!"] match and set default loaders
+|> foreach loader in loaders: resolveItem(context, loader)
+| join resolved loaders and resolved resource
+| foreach preprocessor in preprocessors: exec preprocessor
+| return result
+```
+
+```
+resolveItem(context, identifier)
+
+| split context and identifier at '/' oder '\'
+=== while identifier[0] in options alias
+  | remove identifier[0]
+  | unshift splitted alias
+=== if identifer begins with a module
+  |> load-as-module()
+=== else
+  | join context with identifier oder use identifier if absolute
+  + pathname
+  === if it was a require.context
+    | fail if pathname is not directory
+    | return pathname
+  === else
+    |> load-as-file-or-directory()
+```
+
+```
+load-as-module()
+
+|> get-paths-and-modules-directory()
++ possible paths
+=== foreach path in possible paths (in order)
+  === foreach postfix in options.[loader]postfixes (in order)
+    | join path + module name + postfix + remaining identifier
+    + pathname
+    === if it was a require.context
+      | fail if pathname is not directory
+      | return pathname
+    === else
+      |> load-as-file-or-directory()
+```
+
+
+
+
+
+
