@@ -3,13 +3,13 @@
 ## require syntax
 
 ``` javascript
-require("file.js"); // no loader used
-require("loaderA!file.js"); // "loaderA" is used
-require("loader3!loader2!first-loader!file.js"); 
+require("./file.js"); // no loader used
+require("loaderA!./file.js"); // "loaderA" is used
+require("loader3!loader2!first-loader!./file.js"); 
      // file.js is process by first-loader, loader2 and loader3 in this order
-require("file.jade"); // some configured extensions automatically use loaders
-require("!file.jade"); // this can be overwritten by a leading "!"
-require("./myloader!loaderA/folder/abc!file.js"); // files and folders possible
+require("./file.jade"); // some configured extensions automatically use loaders
+require("!./file.jade"); // this can be overwritten by a leading "!"
+require("./myloader!loaderA/folder/abc!./file.js"); // files and folders possible
 ```
 
 ## resolve
