@@ -9,3 +9,5 @@
 * API: removed deprecated direct compile into output, overwrite `emitFile`.
 * API: parameter `options` is not longer optional.
 * API: added `loader.seperable` (see [spec](https://github.com/webpack/webpack/wiki/Loader-Specification)).
+* API: `loaderContext.resolve` is now async, even in sync mode.
+* API: added `loaderContext.resolve.sync` as sync version.
