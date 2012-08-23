@@ -7,4 +7,5 @@
 * API: removed `require-polyfill`, use [enhanced-require](https://github.com/webpack/enhanced-require).
 * API: removed deprecated `script-src-prefix`.
 * API: removed deprecated direct compile into output, overwrite `emitFile`.
+* API: parameter `options` is not longer optional.
 * API: added `loader.seperable` (see [spec](https://github.com/webpack/webpack/wiki/Loader-Specification)).
