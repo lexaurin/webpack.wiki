@@ -4,15 +4,17 @@
 
 ## Wiki Contents
 
-[[Ideas]]
+[[Changelog]] - What are the big changes in the version updates?
+
+[[Ideas]] - Any ideas?
 
 [[Loader Specification]]
 
-[[Loaders]]
+[[Loaders]] - A list of loaders (included and 3rd party)
 
-[[Recipes]]
+[[Recipes]] - Some HowTos
 
-[[Function]]
+[[Function]] - How does it work internally?
 
 ## Related Stuff
 
