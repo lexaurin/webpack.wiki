@@ -158,3 +158,19 @@ The loader function will be called by the module system with one or more argumen
 </tr>
 
 </table>
+
+## loader options
+
+Beside the loader function, a loader can export options to the module system.
+
+``` javascript
+module.exports = function(...) { ... };
+module.exports.option1 = value1;
+module.exports.option2 = value2;
+```
+
+### `seperable`
+
+(Boolean) default = false
+
+Flag a loader as seperable. This means it can run seperate from the module system and other loaders. I. e. in a seperate process. A module system may do this for performance reasons.
