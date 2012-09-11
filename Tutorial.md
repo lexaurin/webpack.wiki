@@ -105,8 +105,8 @@ module.exports = window.navigator.userAgent
 #### userAgentView.coffee
 
 ``` coffeescript
-exports.render = (ua) ->
-  $("#user-agent").text ua
+exports.render = (model) ->
+  $("#user-agent").text model
 ```
 
 #### app.coffee
@@ -130,8 +130,8 @@ Yes. Let's create a `jquery` web module so it can be required:
 ``` coffeescript
 # userAgentView.coffee
 $ = require "jquery"
-exports.render = (ua) ->
-  $("#user-agent").text ua
+exports.render = (model) ->
+  $("#user-agent").text model
 ```
 
 Not relative require calls are looked up in modules folders. For web modules we can use a folder `"web_modules"`.
@@ -158,6 +158,89 @@ Don't care about the `script!` prefix now. We explain it later.
 
 We can remove the `jquery.min.js` script tag now, because it's in the bundle.
 
-## Summary
+### Summary
 
 All javascript stuff is now bundled.
+
+## Step 4: Other static resources
+
+Step 1 - 3 are typical for module bundlers, but to following steps are unique for webpack.
+
+Our html still contains another static resource: `style.less.css` (compiled from `style.less`).
+
+We want it bundled too! With webpack that's easy:
+
+``` coffeescript
+# userAgentView.coffee
+require "style.less"
+$ = require "jquery"
+exports.render = (model) ->
+  $("#user-agent").text model
+```
+
+Because webpack can handle `less` the extra step of compiling the `less` file can be omitted.
+
+#### index.html
+
+``` html
+<!DOCTYPE html>
+<html>
+  <head>
+    <script type="text/javascript" charset="utf-8" src="bundle.js"></script>
+  </head>
+  <body>
+    <h1>Hello World.</h1>
+    <p>Your User-Agent is: <span id="user-agent"></span></p>
+  </body>
+</html>
+```
+
+### Summary
+
+We moved all referenced static resources into the bundle...
+
+## Step 5: Templates
+
+... but there is still a static resource hidden. The html code.
+
+You guess it, we can bundle it too. Because I like `jade` templates:
+
+#### userAgentView.jade
+
+``` jade
+h1 Hello World.
+p Your User-Agent is: #{model}
+```
+
+#### userAgentView.coffee
+
+``` coffeescript
+require "style.less"
+$ = require "jquery"
+template = require "./userAgentView.jade"
+exports.render = (model) ->
+  $("body").html template
+    model: model
+```
+
+#### index.html
+
+``` html
+<!DOCTYPE html>
+<html>
+  <head>
+    <script type="text/javascript" charset="utf-8" src="bundle.js"></script>
+  </head>
+  <body></body>
+</html>
+```
+
+### Summary
+
+So finally we really moved **all** static resources into the bundle!
+
+## Why can webpack handle all that different resources?
+
+You may wonder why webpack can handle javascript, coffeescript, css, less, jade, ... so easily. And we promised to explain the `"script!"` we used for the jquery web module.
+
+Comming soon ;)
