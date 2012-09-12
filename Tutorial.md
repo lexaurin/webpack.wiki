@@ -287,9 +287,41 @@ But we want it to be supported without prefixing the loader. We can configure th
 
 ### Summary
 
-Though loaders you extend the compiler to your wishes. There are many loaders included that makes webpack support many stuff. See a list of [[Loaders]].
+Though loaders you extend the compiler to your wishes. Loaders can do a very wide range of stuff.
 
-## Step 6: webpack options
+There are many loaders included that makes webpack support many stuff. See a list of [[Loaders]].
+
+## Step 6: Understanding loaders used in our example
+
+We already use some of webpack's integrated loaders:
+
+* `coffee-loader`
+* `script-loader`
+* `less-loader`
+* `css-loader`
+* maybe `file-loader`
+
+#### `coffee-loader`
+
+Because we have coffee-script files.
+
+The loader is very simple and just compiles the coffee-script to javascript.
+
+#### `script-loader`
+
+For the jquery libary.
+
+The loader is also very simple and just executes a javascript source in global context, like it would happen with a `<script>` tag. It is intented for libaries which do not support a module pattern. No `require`, etc. is parsed in the libary. The source is included AS IS. It even will not be minimized.
+
+#### `less-loader`
+
+`.less` files are piped through the `less-loader` and the result is passed to the `css-loader`.
+
+Less is compiled to CSS.
+
+#### TODO
+
+## Step 7: webpack options
 
 ``` javascript
 // webpackOptions.js
@@ -309,7 +341,7 @@ webpack app.coffee bundle.js --options webpackOptions.js
 
 We are now able to add some options to webpack.
 
-## Step 7: Figure out by yourself
+## Step 8: Figure out by yourself
 
 This is the end of the tutorial. Feel free to figure out more stuff by yourself...
 
@@ -317,7 +349,7 @@ Try to take a look at another cool features of webpack: [Code Splitting](https:/
 
 Here are some more resources: 
 
-[Readme](https://github.com/webpack/webpack) - The webpack readme / documentation
-[[Home]] - The webpack wiki
-[Examples](https://github.com/webpack/webpack/tree/master/examples) - Small simple examples including resulting bundle
-[Example web app](http://webpack.github.com/example-app/) - A complete web app as example trying to showcase as many features as possible.
+* [Readme](https://github.com/webpack/webpack) - The webpack readme / documentation
+* [[Home]] - The webpack wiki
+* [Examples](https://github.com/webpack/webpack/tree/master/examples) - Small simple examples including resulting bundle
+* [Example web app](http://webpack.github.com/example-app/) - A complete web app as example trying to showcase as many features as possible.
