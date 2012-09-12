@@ -241,6 +241,83 @@ So finally we really moved **all** static resources into the bundle!
 
 ## Why can webpack handle all that different resources?
 
-You may wonder why webpack can handle javascript, coffeescript, css, less, jade, ... so easily. And we promised to explain the `"script!"` we used for the jquery web module.
+You may wonder why webpack can handle javascript, coffeescript, css, less, jade, ... so easily. And we promised to explain the `script!...` we used for the jquery web module.
 
-Comming soon ;)
+Webpack uses a technique named "loaders". A loader is a little javascript function running in node.js while compiling. It do some preprocessing for all kind of resources.
+
+Loaders can be prefixed to any require call, seperated by `!`. (You can pipe multiple loaders.)
+
+So consider webpack would not support coffeescript, but you like it and want webpack to support it. You can write a loader for coffeescript:
+
+``` javascript
+// coffee-loader/index.js
+var coffee = require("coffee-script"); // We need the coffee-script compiler
+module.exports = function(coffeescriptSource) { // A loader must export a function
+  // The parameter is given by webpack's loader system and is a string of the content
+  // of the file loaded. If you pipe multiple loaders, it is the result of the previous loader.
+  // A loader can access some more stuff via the this object. see spec
+  var javascript = coffee.compile(coffeescriptSource, { // compile
+    filename: this.filenames[0], // we pass the filename for better error reporting
+    debug: this.debug // we pass the "debug" option, to compile debuggable, if the user choose to
+  });
+  return javascript; // A sync loader can just return the result. see spec for async loaders
+}
+```
+
+Now it's possible to require coffee-script files, by specifying our loader:
+
+``` javascript
+require("coffee!./file.coffee");
+```
+
+Note that a module named "coffee-loader" is matched by "coffee" as loader. See documentation.
+
+But we want it to be supported without prefixing the loader. We can configure that in the webpack options.
+
+``` javascript
+{
+  loaders: [
+    {
+      test: /\.coffee$/, // if a file matches the RegExp
+      loader: "coffee"   // apply this loader by default
+    }
+  ]
+}
+```
+
+### Summary
+
+Though loaders you extend the compiler to your wishes. There are many loaders included that makes webpack support many stuff. See a list of [[Loaders]].
+
+## Step 6: webpack options
+
+``` javascript
+// webpackOptions.js
+module.exports = { // Export webpack options
+  // Add your options here...
+  // (For this tutorial is currently nothing required)
+}
+```
+
+Let webpack use the options file.
+
+``` text
+webpack app.coffee bundle.js --options webpackOptions.js
+```
+
+### Summary
+
+We are now able to add some options to webpack.
+
+## Step 7: Figure out by yourself
+
+This is the end of the tutorial. Feel free to figure out more stuff by yourself...
+
+Try to take a look at another cool features of webpack: [Code Splitting](https://github.com/webpack/webpack#code-splitting)
+
+Here are some more resources: 
+
+[Readme](https://github.com/webpack/webpack) - The webpack readme / documentation
+[[Home]] - The webpack wiki
+[Examples](https://github.com/webpack/webpack/tree/master/examples) - Small simple examples including resulting bundle
+[Example web app](http://webpack.github.com/example-app/) - A complete web app as example trying to showcase as many features as possible.
