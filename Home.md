@@ -1,8 +1,8 @@
 # Home
 
-[Indroduction Slides](http://sokra.github.com/blog/#2012-05-25-modules-for-the-web)
-
 ## Wiki Contents
+
+[[Tutorial]]
 
 [[Changelog]] - What are the big changes in the version updates?
 
