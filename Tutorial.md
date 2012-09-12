@@ -319,7 +319,19 @@ The loader is also very simple and just executes a javascript source in global c
 
 Less is compiled to CSS.
 
-#### TODO
+#### `css-loader`
+
+Used for the compiled `.less` files (or for `.css` files).
+
+This loader do some important stuff. It parses the css and extract external references. Found references are required and loaded with the `file-loader`. So all references are relative to the stylesheet and some magic happens with the `file-loader`. Finally the css is minimized if the user choose to do that.
+
+#### `file-loader`
+
+This loader is used for resources that cannot be bundled into the javascript bundle. The loader emits a file and exports the url to it. The exported url contains a unique hash of the file's content so it can be cached effective (like other bundled stuff).
+
+### Summary
+
+Loader make webpack really good and usable for all kinds of static resources. The integrated loaders take care of many stuff required for good web apps.
 
 ## Step 7: webpack options
 
