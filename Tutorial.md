@@ -309,9 +309,9 @@ The loader is very simple and just compiles the coffee-script to javascript.
 
 #### `script-loader`
 
-For the jquery libary.
+For the jquery library.
 
-The loader is also very simple and just executes a javascript source in global context, like it would happen with a `<script>` tag. It is intented for libaries which do not support a module pattern. No `require`, etc. is parsed in the libary. The source is included AS IS. It even will not be minimized.
+The loader is also very simple and just executes a javascript source in global context, like it would happen with a `<script>` tag. It is intended for libraries which do not support a module pattern. No `require`, etc. is parsed in the library. The source is included AS IS. It even will not be minimized.
 
 #### `less-loader`
 
