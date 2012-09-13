@@ -8,7 +8,7 @@ webpack is a javascript module bundler, like many other (browserify, require.js,
 
 Other module bundlers take only care about your static javascript resources. Webpack can take care of all static resources.
 
-Other module bundlers bundle your code base only into a single bundle. Webpack can emit multiple bundles which are loaded on demand.
+Other module bundlers bundle your code base only into a single bundle. Webpack can emit multiple bundles (named chunks) which are loaded on demand.
 
 ## A "Normal" App
 
@@ -51,11 +51,15 @@ $ ->
 
 some styles in less.
 
-### Makefile
+### Publishing
 
-For testing your this app, you first need to compile `app.coffee` to `app.coffee.js` and `style.less` to `style.less.css`. Than you may test the app.
+For publishing this app, you first need to compile `app.coffee` to `app.coffee.js` and `style.less` to `style.less.css`. Than you may open the app.
 
-## Step 1: Let's go through webpack
+## Summary
+
+That's a really simple app.
+
+## Step 1: Let's webpack
 
 In the first step we want to use webpack for bundling the single file. Because webpack can handle coffeescript we don't need to convert the `app.coffee`.
 
@@ -88,13 +92,13 @@ We can remove the `app.coffee.js` file from the html and add this line:
 
 The single `app.coffee` file now goes though webpack.
 
-## Step 2: Let's make module
+## Step 2: Let's make modules
 
-Because we go though webpack now, we can use `require` to load other modules.
+Because we use webpack now, we can use `require` to load other modules.
 
 We first want to split our code into model, view and controller.
 
-We use CommonJS style modules in this example, but AMD style modules are also possible.
+We use CommonJS style modules in this example, but AMD style modules are also possible (or mix both styles). 
 
 #### userAgentModel.coffee
 
@@ -119,16 +123,17 @@ view.render model
 
 ### Summary
 
-webpack now takes care of our coffeescript files and bundle them together.
+Webpack now takes care of our coffeescript files and bundle them together.
 
 ## Step 3: Add external depencencies
 
-We use jquery in the page. But wait jquery is javascript. Should it not be a dependency which can be required?
+We use jQuery in the app. But wait jQuery is javascript. Should it not be a dependency which can be required?
 
 Yes. Let's create a `jquery` web module so it can be required: 
 
+#### userAgentView.coffee
+
 ``` coffeescript
-# userAgentView.coffee
 $ = require "jquery"
 exports.render = (model) ->
   $("#user-agent").text model
@@ -149,7 +154,7 @@ web_modules
 
 ``` javascript
 require("script!./jquery.min.js"); // run the script
-module.exports = jQuery.noConflict(); // export it properly
+module.exports = jQuery; // export it properly
 ```
 
 Don't care about the `script!` prefix now. We explain it later.
@@ -170,8 +175,9 @@ Our html still contains another static resource: `style.less.css` (compiled from
 
 We want it bundled too! With webpack that's easy:
 
+#### userAgentView.coffee
+
 ``` coffeescript
-# userAgentView.coffee
 require "style.less"
 $ = require "jquery"
 exports.render = (model) ->
@@ -252,7 +258,9 @@ So consider webpack would not support coffeescript, but you like it and want web
 ``` javascript
 // coffee-loader/index.js
 var coffee = require("coffee-script"); // We need the coffee-script compiler
-module.exports = function(coffeescriptSource) { // A loader must export a function
+
+// A loader must export a function
+module.exports = function(coffeescriptSource) {
   // The parameter is given by webpack's loader system and is a string of the content
   // of the file loaded. If you pipe multiple loaders, it is the result of the previous loader.
   // A loader can access some more stuff via the this object. see spec
@@ -311,7 +319,7 @@ The loader is very simple and just compiles the coffee-script to javascript.
 
 For the jquery library.
 
-The loader is also very simple and just executes a javascript source in global context, like it would happen with a `<script>` tag. It is intended for libraries which do not support a module pattern. No `require`, etc. is parsed in the library. The source is included AS IS. It even will not be minimized.
+The loader is also very simple and just executes a javascript source in global context, like it would happen with a `<script>` tag. It is intended for libraries which do not support a module pattern. No `require`, etc. is parsed in the library. The source is included AS IS. It even will not be minimized by webpack.
 
 #### `less-loader`
 
@@ -321,7 +329,7 @@ Less is compiled to CSS.
 
 #### `css-loader`
 
-Used for the compiled `.less` files (or for `.css` files).
+Used for the compiled `.less` file (or for `.css` files, if we would require any).
 
 This loader do some important stuff. It parses the css and extract external references. Found references are required and loaded with the `file-loader`. So all references are relative to the stylesheet and some magic happens with the `file-loader`. Finally the css is minimized if the user choose to do that.
 
@@ -329,9 +337,11 @@ This loader do some important stuff. It parses the css and extract external refe
 
 This loader is used for resources that cannot be bundled into the javascript bundle. The loader emits a file and exports the url to it. The exported url contains a unique hash of the file's content so it can be cached effective (like other bundled stuff).
 
+It also take care of some file type specific stuff like minimizing/optimizing images.
+
 ### Summary
 
-Loader make webpack really good and usable for all kinds of static resources. The integrated loaders take care of many stuff required for good web apps.
+Loader make webpack really usable for all kinds of static resources. The integrated loaders take care of many stuff required for good web apps.
 
 ## Step 7: webpack options
 
@@ -339,7 +349,6 @@ Loader make webpack really good and usable for all kinds of static resources. Th
 // webpackOptions.js
 module.exports = { // Export webpack options
   // Add your options here...
-  // (For this tutorial is currently nothing required)
 }
 ```
 
