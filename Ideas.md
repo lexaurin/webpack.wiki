@@ -6,3 +6,4 @@
 * Multi process compilation (option multiProcess, true|number|false, default false)
 * profile option which collect statictics for bundling, to find performance issues.
 * A tool for graphical output of the stats (i. e. as svg)
+* Save/load cache to/from file
