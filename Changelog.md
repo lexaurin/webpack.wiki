@@ -17,13 +17,14 @@
 * API: event `module` is emited *after* the module is finsihed.
 * API: event `dependency` is removed. Use `stats.dependencies` for this.
 * API: event `loader` is removed. Use `stats.loaders` for this.
-* API: event `context` is emited *after* the context is finsihed.
 * API: added `stats.contexts` as a list of contexts.
 * API: added `stats...modules[..].dependencies` for as list of files which affect the module's content.
 * API: added `stats...modules[..].loaders` for as list of loaders which affect the module's content.
 * API: removed `stats.modulesPerChunk`, it is useless and was deprecated.
 * API: added `stats.chunkNameFiles` which export the files for named chunks
 * API: added `stats.startTime`, timestamp as number
+* cmd: more colorful output to indicate caching and timing
+* API: webpack in watch mode emits the event `watch-end` if watch mode have to end (i. e. loader changed). You may restart it after clearing `require.cache`.
 
 ## Version 0.6
 
