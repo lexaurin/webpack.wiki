@@ -1,5 +1,30 @@
 # Changelog
 
+## Version 0.7 beta
+
+* API: `loaderContext.depencency` is more relaxed and don't need to be called before reading
+* API: `loader.seperable` cannot combined with
+ * `loaderContext.emitFile` and `loaderContext.emitSubStats` 
+ * `loaderContext.options.resolve`
+ * `loaderContext.options.events`
+ * `loaderContext.resolve` and `.sync`
+* API: added `profile` option (and `--profile`)
+* API: added `workers` option (and `--workers`)
+* API: if option `workers` is used:
+ * `options` must be `JSON.stringify`-able. Except `options.resolve` and `options.events`.
+ * Any error thrown in loader must be an object (i. e. an Error object). Only `message`, `stack` and value of `toString` is passed to main process.
+* API: The expected `Cache` object for `options.cache` has changed.
+* API: event `module` is emited *after* the module is finsihed.
+* API: event `dependency` is removed. Use `stats.dependencies` for this.
+* API: event `loader` is removed. Use `stats.loaders` for this.
+* API: event `context` is emited *after* the context is finsihed.
+* API: added `stats.contexts` as a list of contexts.
+* API: added `stats...modules[..].dependencies` for as list of files which affect the module's content.
+* API: added `stats...modules[..].loaders` for as list of loaders which affect the module's content.
+* API: removed `stats.modulesPerChunk`, it is useless and was deprecated.
+* API: added `stats.chunkNameFiles` which export the files for named chunks
+* API: added `stats.startTime`, timestamp as number
+
 ## Version 0.6
 
 * internal: resolving logic moved into [enhanced-resolve](https://github.com/webpack/enhanced-resolve).
