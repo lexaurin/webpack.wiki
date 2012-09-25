@@ -10,11 +10,14 @@
  * `loaderContext.resolve` and `.sync`
 * API: added `profile` option (and `--profile`)
 * API: added `workers` option (and `--workers`)
+* API: added `closeWorkers` option
 * API: if option `workers` is used:
  * `options` must be `JSON.stringify`-able. Except `options.resolve` and `options.events`.
  * Any error thrown in loader must be an object (i. e. an Error object). Only `message`, `stack` and value of `toString` is passed to main process.
 * API: The expected `Cache` object for `options.cache` has changed.
-* API: event `module` is emited *after* the module is finsihed.
+* API: event `module` is emited *after* the module is finished.
+* API: event `context` is now named `context-enum`
+* API: added event `context` which is emited *after* the context is finished.
 * API: event `dependency` is removed. Use `stats.dependencies` for this.
 * API: event `loader` is removed. Use `stats.loaders` for this.
 * API: added `stats.contexts` as a list of contexts.
@@ -25,6 +28,9 @@
 * API: added `stats.startTime`, timestamp as number
 * cmd: more colorful output to indicate caching and timing
 * API: webpack in watch mode emits the event `watch-end` if watch mode have to end (i. e. loader changed). You may restart it after clearing `require.cache`.
+* API: added `loaderContext.loaderType` as one of `loader`, `preLoader` or `postLoader`.
+* API: added `loaderContext.currentLoaders` as list of all loader of the current type.
+* API: added `loaderContext.loaderIndex` as index of current loader in `loaderContext.currentLoaders`.
 
 ## Version 0.6
 
