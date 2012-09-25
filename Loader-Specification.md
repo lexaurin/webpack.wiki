@@ -170,7 +170,7 @@ The loader function will be called by the module system with one or more argumen
 </tr>
 
 <tr>
-<td><code>this.loader</code> string[]</td>
+<td><code>this.loaders</code> string[]</td>
 <td>optional</td>
 <td>The list of loaderss which are applied to the current file.</td>
 </tr>
