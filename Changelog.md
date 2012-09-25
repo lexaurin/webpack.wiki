@@ -31,6 +31,7 @@
 * API: added `loaderContext.loaderType` as one of `loader`, `preLoader` or `postLoader`.
 * API: added `loaderContext.currentLoaders` as list of all loader of the current type.
 * API: added `loaderContext.loaderIndex` as index of current loader in `loaderContext.currentLoaders`.
+* API: added `loaderContext.loaders`, `loaderContext.preLoaders` and `loaderContext.postLoaders`.
 
 ## Version 0.6
 
