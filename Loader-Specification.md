@@ -152,6 +152,42 @@ The loader function will be called by the module system with one or more argumen
 </tr>
 
 <tr>
+<td><code>this.loaderType</code> string</td>
+<td>optional</td>
+<td>"loader", "preLoader", or "postLoader". The type of the current loader.</td>
+</tr>
+
+<tr>
+<td><code>this.currentLoaders</code> string[]</td>
+<td>optional</td>
+<td>The list of loaders of the current loader type.</td>
+</tr>
+
+<tr>
+<td><code>this.loaderIndex</code> number</td>
+<td>optional</td>
+<td>The index of the loader currently executed.</td>
+</tr>
+
+<tr>
+<td><code>this.loader</code> string[]</td>
+<td>optional</td>
+<td>The list of loaderss which are applied to the current file.</td>
+</tr>
+
+<tr>
+<td><code>this.preLoaders</code> string[]</td>
+<td>optional</td>
+<td>The list of preLoaders which are applied to the current file.</td>
+</tr>
+
+<tr>
+<td><code>this.postLoaders</code> string[]</td>
+<td>optional</td>
+<td>The list of postLoaders which are applied to the current file.</td>
+</tr>
+
+<tr>
 <td>more</td>
 <td>optional</td>
 <td>A module system may provide more members</td>
