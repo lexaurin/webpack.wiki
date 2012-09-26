@@ -5,9 +5,7 @@
 * API: `loaderContext.depencency` is more relaxed and don't need to be called before reading
 * API: `loader.seperable` cannot combined with
  * `loaderContext.emitFile` and `loaderContext.emitSubStats` 
- * `loaderContext.options.resolve`
  * `loaderContext.options.events`
- * `loaderContext.resolve` and `.sync`
 * API: added `profile` option (and `--profile`)
 * API: added `workers` option (and `--workers`)
 * API: added `closeWorkers` option
