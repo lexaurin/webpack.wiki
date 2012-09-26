@@ -6,6 +6,12 @@
 * API: `loader.seperable` cannot combined with
  * `loaderContext.emitFile` and `loaderContext.emitSubStats` 
  * `loaderContext.options.events`
+ * `loaderContext.options.resolve`
+ * `loaderContext.resolve` and `loaderContext.resolve.sync`
+* API: added `loader.seperableIfResolve`
+* API: `loader.seperableIfResolve` cannot combined with
+ * `loaderContext.emitFile` and `loaderContext.emitSubStats` 
+ * `loaderContext.options.events`
 * API: added `profile` option (and `--profile`)
 * API: added `workers` option (and `--workers`)
 * API: added `closeWorkers` option
