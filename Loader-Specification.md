@@ -210,3 +210,9 @@ module.exports.option2 = value2;
 (Boolean) default = false
 
 Flag a loader as seperable. This means it can run seperate from the module system and other loaders. I. e. in a seperate process. A module system may do this for performance reasons.
+
+### `seperableIfResolve`
+
+(Boolean default = false
+
+Like `seperable` but only valid if resolving is allowed in seperate process.
