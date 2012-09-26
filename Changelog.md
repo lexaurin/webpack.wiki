@@ -12,8 +12,9 @@
 * API: added `workers` option (and `--workers`)
 * API: added `closeWorkers` option
 * API: if option `workers` is used:
- * `options` must be `JSON.stringify`-able. Except `options.resolve` and `options.events`.
+ * `options` must be `JSON.stringify`-able. Except `options.events`.
  * Any error thrown in loader must be an object (i. e. an Error object). Only `message`, `stack` and value of `toString` is passed to main process.
+* API: added `workersNoResolve` option. Workers should not used while resolving.
 * API: The expected `Cache` object for `options.cache` has changed.
 * API: event `module` is emited *after* the module is finished.
 * API: event `context` is now named `context-enum`
