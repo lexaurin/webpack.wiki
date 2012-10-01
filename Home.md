@@ -18,7 +18,9 @@
 
 ## Related Stuff
 
-[webpack middleware](/webpack/webpack-dev-middleware)
+[webpack dev middleware](/webpack/webpack-dev-middleware)
+
+[webpack dev server](/webpack/webpack-dev-server)
 
 ## Projects using webpack
 
