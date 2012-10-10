@@ -22,6 +22,8 @@
 
 [webpack dev server](/webpack/webpack-dev-server)
 
+[webpack graph](/webpack/graph)
+
 ## Projects using webpack
 
 * [webpack example](http://webpack.github.com/example-app)
