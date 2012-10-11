@@ -54,3 +54,19 @@ The result: Only on chunk would be loaded.
 But: More code in the `require.e` call. Mode code in `require.e` function (runtime).
 
 -> It should be an option.
+
+### Alternative option:
+
+Emit the information to the chunk `1`:
+
+``` javascript
+webpackJsonp(1, {/*...*/}, [2]);
+```
+
+After loading that chunk `2` would also be flagged as loaded.
+
+The result: No extra code at `require.e` call. Less extra code to the runtime.
+
+### Summary
+
+Second option seem to be better.
