@@ -8,7 +8,7 @@
  * Based on maximum number of chunks
 * Option for leftover chunk, which contains all shared code
 
-## Option for alternative chunks to load
+## Option for reducing unnesseary chunk loads, better prefechting
 
 Imaging code like this:
 
