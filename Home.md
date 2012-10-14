@@ -1,5 +1,7 @@
 # Home
 
+[Introduction](http://webpack.github.com)
+
 ## Wiki Contents
 
 [[Tutorial]]
