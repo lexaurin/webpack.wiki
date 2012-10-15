@@ -7,6 +7,7 @@
  * Based on chunk probability
  * Based on maximum number of chunks
 * Option for leftover chunk, which contains all shared code
+* options for exporting packed code to other systems (see https://github.com/umdjs/umd)
 
 ## Option for reducing unnesseary chunk loads, better prefechting
 
