@@ -403,4 +403,5 @@
  </tr>
 </table>
 
-* if not bundled (which means "no" for production)
+* * if not bundled (which means "no" for production)
+* ? not sure about it (may an expert can help)
