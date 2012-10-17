@@ -20,3 +20,4 @@
 * [`i18n`](https://github.com/webpack/i18n-loader): Multi language support, code splitting included
 * [`url`](https://github.com/webpack/url-loader): The url loader works like the file loader, but can return a Data Url if the file is smaller than a limit.
 * [`worker`](https://github.com/webpack/worker-loader): The worker loader creates a WebWorker for the provided file. The bundling of dependencies of the Worker is transparent.
+* [`json5`](https://github.com/webpack/json5-loader): Like json, but not so strict.
