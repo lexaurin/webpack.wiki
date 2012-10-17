@@ -401,6 +401,24 @@
 	closure compiler
   </td>
  </tr>
+
+ <tr>
+  <td>
+	Size of empty file bundled (minimized)
+  </td>
+  <td>
+	308
+  </td>
+  <td>
+	14486
+  </td>
+  <td>
+	4539
+  </td>
+  <td>
+	
+  </td>
+ </tr>
 </table>
 
 * * if not bundled (which means "no" for production)
