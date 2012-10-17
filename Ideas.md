@@ -9,6 +9,7 @@
 * Option for leftover chunk, which contains all shared code
 * options for exporting packed code to other systems (see https://github.com/umdjs/umd)
 * Duplicate code detection. detects `node_modules/a-module` and `node_modules/b-module/node_modules/a-module` has the same code and merge it (only as option, as this decrease performance)
+* SourceMaps
 
 ## Option for reducing unnesseary chunk loads, better prefechting
 
