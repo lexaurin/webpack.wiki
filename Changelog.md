@@ -1,6 +1,13 @@
 # Changelog
 
-## Version 0.7 beta
+## Version 0.8 beta (Not yet released)
+
+* Support merging of chunks
+ * by `options.maxChunks`: Chunk count is limited
+* "jam" is no longer a default modules folder
+* added "node" template: bundle can run on node.js host
+
+## Version 0.7
 
 * API: `loaderContext.depencency` is more relaxed and don't need to be called before reading
 * API: `loader.seperable` cannot combined with
@@ -38,6 +45,7 @@
 * API: added `loaderContext.loaderIndex` as index of current loader in `loaderContext.currentLoaders`.
 * API: added `loaderContext.loaders`, `loaderContext.preLoaders` and `loaderContext.postLoaders`.
 * API: added stats.fileModules...reasons[].async = true instead of "async xxx"
+* API: added `loaderContext.emitError` and `loaderContext.emitWarning`
 
 ## Version 0.6
 
