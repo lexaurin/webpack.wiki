@@ -2,10 +2,12 @@
 
 ## Version 0.8 beta (Not yet released)
 
-* Support merging of chunks
- * by `options.maxChunks`: Chunk count is limited
 * "jam" is no longer a default modules folder
 * added "node" template: bundle can run on node.js host
+
+## Version 0.7.6
+
+* API: added experimental chunk merging via `options.maxChunks`
 
 ## Version 0.7
 
