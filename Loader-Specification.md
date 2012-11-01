@@ -225,14 +225,14 @@ module.exports.option1 = value1;
 module.exports.option2 = value2;
 ```
 
-### `seperable`
+### `separable`
 
 (Boolean) default = false
 
-Flag a loader as seperable. This means it can run seperate from the module system and other loaders. I. e. in a seperate process. A module system may do this for performance reasons.
+Flag a loader as separable. This means it can run separate from the module system and other loaders. I. e. in a separate process. A module system may do this for performance reasons.
 
-### `seperableIfResolve`
+### `separableIfResolve`
 
 (Boolean default = false
 
-Like `seperable` but only valid if resolving is allowed in seperate process.
+Like `separable` but only valid if resolving is allowed in separate process.
