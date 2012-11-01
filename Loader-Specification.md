@@ -12,6 +12,14 @@ require("!./file.jade"); // this can be overwritten by a leading "!"
 require("./myloader!loaderA/folder/abc!./file.js"); // files and folders possible
 ```
 
+with webpack 0.8 queries are added:
+
+``` javascript
+require("loaderA?query!./file.js?another-query");
+```
+
+Queries can be any string not containing `!`. They are passed to the loader.
+
 ## resolve
 
 loader "xyz" resolve to the package: (in this order)
@@ -83,6 +91,18 @@ The loader function will be called by the module system with one or more argumen
 <td><code>this.filenames</code> string[]</td>
 <td>optional</td>
 <td>the files providing the content of the arguments to the loader</td>
+</tr>
+
+<tr>
+<td><code>this.query</code> string</td>
+<td>optional</td>
+<td>the query passed for this loader</td>
+</tr>
+
+<tr>
+<td><code>this.resourceQuery</code> string</td>
+<td>optional</td>
+<td>the query passed for the resource</td>
 </tr>
 
 <tr>
