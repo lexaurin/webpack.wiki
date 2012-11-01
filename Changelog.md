@@ -2,8 +2,10 @@
 
 ## Version 0.8 beta (Not yet released)
 
-* "jam" is no longer a default modules folder
-* added "node" template: bundle can run on node.js host
+* "jam" is no longer a default modules folder (still possible to add it per config)
+* added "node" template: bundle can run on node.js host (experimental)
+* API: fixed typos: `modulesDirectories`, `separable`
+* API: api of enhanced-resolve and enhanced-require changed.
 
 ## Version 0.7.6
 
