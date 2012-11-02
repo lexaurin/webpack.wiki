@@ -8,6 +8,7 @@
 ## Version 0.10
 
 * Source Maps
+* more tests
 
 ## Version 0.9
 
