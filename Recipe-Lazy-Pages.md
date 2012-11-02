@@ -28,3 +28,5 @@ function createPage(name, callback) {
   }
 }
 ```
+
+TODO: change `"bundle/lazy"` to `"bundle?lazy"` for 0.8
