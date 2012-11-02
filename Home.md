@@ -6,6 +6,8 @@
 
 [[Tutorial]]
 
+[[Roadmap]]
+
 [[Changelog]] - What are the big changes in the version updates?
 
 [[Ideas]] - Any ideas?
