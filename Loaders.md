@@ -22,3 +22,4 @@
 * [`worker`](https://github.com/webpack/worker-loader): The worker loader creates a WebWorker for the provided file. The bundling of dependencies of the Worker is transparent.
 * [`json5`](https://github.com/webpack/json5-loader): Like json, but not so strict.
 * [`jshint`](https://github.com/webpack/jshint-loader): PreLoader for linting code.
+* [`imports`](https://github.com/webpack/imports-loader): imports stuff to the module
