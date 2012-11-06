@@ -4,7 +4,7 @@
 
 * "jam" is no longer a default modules folder (still possible to add it per config)
 * added "node" template: bundle can run on node.js host (experimental)
-* API: fixed typos: `modulesDirectories`, `separable`
+* API: fixed typos: `modulesDirectories`, `separable`, `library`
 * API: api of enhanced-resolve and enhanced-require changed.
 
 ## Version 0.7.6
