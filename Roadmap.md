@@ -14,9 +14,3 @@
 
 * Hot Code Replacement
 * optimize API [breaking change]
-
-## Version 0.8
-
-* Query strings in require calls: `require("loader?flag&param=test!resource")`
-* Utils for loaders
-* UglifyJS 2
