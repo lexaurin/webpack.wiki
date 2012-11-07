@@ -2,10 +2,17 @@
 
 ## Version 0.8 beta (Not yet released)
 
+* Updated to UglifyJs 2
+* Query String are allowed for loaders and resources
+* Updated many loaders to use query strings as parameters
 * "jam" is no longer a default modules folder (still possible to add it per config)
-* added "node" template: bundle can run on node.js host (experimental)
 * API: fixed typos: `modulesDirectories`, `separable`, `library`
 * API: api of enhanced-resolve and enhanced-require changed.
+* API: `options.minimize` and now be also a object, which is passed to UglifyJs2.Compressor
+* API: added `"web"` to default package mains, added `"webLoader"` to default loader package mains
+* API: removed `"webpack"` from default loader package mains
+* added "node" template: bundle can run on node.js host (experimental)
+
 
 ## Version 0.7.6
 
