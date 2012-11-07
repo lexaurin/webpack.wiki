@@ -1,6 +1,6 @@
 # Changelog
 
-## Version 0.8 beta (Not yet released)
+## Version 0.8 beta (Beta)
 
 * Updated to UglifyJs 2
 * Query String are allowed for loaders and resources
