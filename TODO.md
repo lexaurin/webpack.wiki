@@ -128,4 +128,19 @@ type CompilationProcess {
   protected processModuleDependencies(module: Module, callback: (err) -> void) -> void;
 }
 
+class Webpack {
+  new(options: Object);
+  static applyDefaultOptions(options: Object) -> void;
+  watch(callback: (err, stats: Stats) -> void) -> void;
+  run(callback: (err: stats: Stats) -> void) -> CompilationProcess;
+}
+
+webpack(context, module, options, callback) {
+  options.context = context;
+  options.entry = module;
+  Webpack.applyDefaultOptions(options);
+  var wp = new Webpack(options);
+  if(options.watch) wp.watch(callback);
+  else wp.run(callback);
+}
 ```
