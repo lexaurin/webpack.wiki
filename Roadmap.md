@@ -5,12 +5,12 @@
 * Bugfixes
 * updates to loaders
 
-## Version 0.10
+## Version 0.10 - 0.12
 
 * Source Maps
-* more tests
+* Hot Code Replacement
 
 ## Version 0.9
 
-* Hot Code Replacement
-* optimize API [breaking change]
+* Refactoring to more maintainable OO design
+* small enhancements
