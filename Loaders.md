@@ -25,3 +25,4 @@
 * [`imports`](https://github.com/webpack/imports-loader): imports stuff to the module
 * [`exports`](https://github.com/webpack/exports-loader): exports stuff from the module
 * [`mocha`](https://github.com/webpack/mocha-loader): do tests with mocha in browser or node.js
+* [`coverjs`](https://github.com/webpack/coverjs-loader): PostLoader to code coverage with CoverJs
