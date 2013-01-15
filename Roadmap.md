@@ -1,6 +1,6 @@
 # Roadmap
 
-## Version 1.0 [early 2013]
+## Version 1.0 [mid 2013]
 
 * Bugfixes
 * updates to loaders
