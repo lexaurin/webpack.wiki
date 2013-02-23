@@ -1,5 +1,11 @@
 # Home
 
+# See [documentation](https://github.com/webpack/docs/wiki/Home)
+
+----
+
+Old stuff: (TODO move this to the documentation)
+
 [Introduction](http://webpack.github.com)
 
 ## Wiki Contents
