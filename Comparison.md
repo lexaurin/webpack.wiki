@@ -1,1 +1,1 @@
-# [[moved]](https://github.com/webpack/docs/wiki/webpack-comparison)
+# [moved](https://github.com/webpack/docs/wiki/webpack-comparison)
