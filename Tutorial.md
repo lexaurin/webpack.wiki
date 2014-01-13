@@ -1,3 +1,5 @@
+# THIS IS OLD -> head over to http://webpack.github.io/docs/
+
 # Tutorial
 
 This is a short introduction tutorial into webpack. (or **How To Build A Amazing Web App With Webpack**)
