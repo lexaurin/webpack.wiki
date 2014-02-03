@@ -1,1 +1,1 @@
-# See [documentation](https://github.com/webpack/docs/wiki/Home)
+# See [documentation](http://webpack.github.com/docs)
