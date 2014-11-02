@@ -1,3 +1,7 @@
+# DEPRECATED!!!
+
+see [http://webpack.github.io/docs/loaders.html](http://webpack.github.io/docs/loaders.html)!
+
 # Loader Specification
 
 ## require syntax
