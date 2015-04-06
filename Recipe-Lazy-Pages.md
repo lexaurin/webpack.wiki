@@ -1,6 +1,6 @@
 # Lazy Pages
 
-## Stucture
+## Structure
 
 ``` text
 ~ lib
